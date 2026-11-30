@@ -133,4 +133,35 @@ describe('RagStatusComponent', () => {
     expect(component.status?.totalDocuments).toBe(42);
     expect(component.error).toBeNull();
   });
+
+  it('showsTheFailedDocumentsUnderTheIndexedCount', () => {
+    ragApiSpy.getStatus.and.returnValue(of({ ...status, failedDocuments: 3 }));
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('3 failed, not searchable');
+  });
+
+  it('showsNoFailedLineWhenNothingFailedOrTheServiceIsOlder', () => {
+    for (const s of [{ ...status, failedDocuments: 0 }, status]) {
+      ragApiSpy.getStatus.and.returnValue(of(s));
+      component.refresh();
+      fixture.detectChanges();
+
+      expect(fixture.nativeElement.textContent).not.toContain('failed, not searchable');
+    }
+  });
+
+  it('showsTheModelAndTheErrorWhenTheEmbeddingModelIsDown', () => {
+    ragApiSpy.getStatus.and.returnValue(of({
+      ...status,
+      embeddingModel: { status: 'DOWN', url: 'http://model:12434/v1/embeddings', model: 'ai/mxbai-embed-large', error: 'HTTP 500' }
+    }));
+    component.ngOnInit();
+    fixture.detectChanges();
+
+    const rendered: string = fixture.nativeElement.textContent;
+    expect(rendered).toContain('ai/mxbai-embed-large');
+    expect(rendered).toContain('HTTP 500');
+  });
 });

@@ -71,6 +71,10 @@
   word-break: break-all;
 }
 
+.rag-status__tile-sub--warn {
+  color: #b3261e;
+}
+
 .rag-status__badge {
   display: inline-flex;
   align-items: center;

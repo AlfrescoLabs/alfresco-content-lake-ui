@@ -33,6 +33,9 @@
       <div class="rag-status__tile">
         <span class="rag-status__tile-label">Indexed documents</span>
         <span class="rag-status__tile-value">{{ status.totalDocuments }}</span>
+        <span class="rag-status__tile-sub rag-status__tile-sub--warn" *ngIf="status.failedDocuments">
+          {{ status.failedDocuments }} failed, not searchable
+        </span>
       </div>
 
       <div class="rag-status__tile">
@@ -43,7 +46,9 @@
           <mat-icon>{{ isUp(status.embeddingModel.status) ? 'check_circle' : 'error' }}</mat-icon>
           {{ status.embeddingModel.status }}
         </span>
+        <span class="rag-status__tile-sub" *ngIf="status.embeddingModel.model">{{ status.embeddingModel.model }}</span>
         <span class="rag-status__tile-sub" *ngIf="status.embeddingModel.url">{{ status.embeddingModel.url }}</span>
+        <span class="rag-status__tile-sub rag-status__tile-sub--warn" *ngIf="status.embeddingModel.error">{{ status.embeddingModel.error }}</span>
       </div>
     </div>
 

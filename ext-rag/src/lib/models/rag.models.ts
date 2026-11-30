@@ -323,11 +323,17 @@ export interface ChatMessage {
 export interface ModelRunnerStatus {
   status: string;
   url?: string;
+  /** The embedding model, when the model runner answered. */
+  model?: string;
+  /** Why the status is DOWN, for example the HTTP status and body of the model runner. */
+  error?: string;
 }
 
 export interface StatusResponse {
   hxprStatus: string;
   totalDocuments: number;
+  /** Documents whose last sync failed. They are part of totalDocuments, but search cannot find them. */
+  failedDocuments?: number;
   sourceCounts: Record<string, number>;
   embeddingModel: ModelRunnerStatus;
 }
